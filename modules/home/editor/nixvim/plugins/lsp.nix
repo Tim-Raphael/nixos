@@ -25,6 +25,7 @@
           jdtls.enable = true;
           typos_lsp.enable = true;
           protols.enable = true;
+          texlab.enable = true;
         };
       };
 

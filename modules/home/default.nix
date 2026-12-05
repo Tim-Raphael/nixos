@@ -2,19 +2,18 @@
 
 {
   imports = [
-    ./theme.nix
-    ./editor
-    ./development.nix
-    ./language.nix
     ./agent
-    ./direnv.nix
-    ./terminal.nix
-    ./utils.nix
     ./browser.nix
-    ./password.nix
-    ./crypt.nix
     ./communication.nix
+    ./crypt.nix
+    ./development
+    ./editor
     ./multimedia.nix
+    ./password.nix
+    ./programs.nix
+    ./terminal.nix
+    ./theme.nix
+    ./utils.nix
   ];
 
   multimedia = {
@@ -38,17 +37,5 @@
   password = {
     pass.enable = true;
     keepass.enable = true;
-  };
-
-  development = {
-    tools = {
-      postman.enable = true;
-      dbBeaver.enable = true;
-    };
-    direnv.enable = true;
-    versionControl = {
-      git.enable = true;
-      jujutsu.enable = true;
-    };
   };
 }

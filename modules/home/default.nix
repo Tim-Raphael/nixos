@@ -6,6 +6,7 @@
     ./browser.nix
     ./communication.nix
     ./crypt.nix
+    ./desktop.nix
     ./development
     ./editor
     ./multimedia.nix

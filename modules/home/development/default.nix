@@ -19,7 +19,7 @@
     python3
 
     # Rust
-    rust-bin.stable."1.95.0".default
+    rust-bin.stable.latest.default
     wasm-pack
 
     # Web

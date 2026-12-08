@@ -137,40 +137,20 @@
         key = "<leader>f";
         action.__raw = ''
           function()
-            local root = vim.fn.getcwd()
-            local clients = vim.lsp.get_clients({ bufnr = 0 })
-
-            for _, client in ipairs(clients) do
-              if client.config.root_dir then
-                root = client.config.root_dir
-                break
-              end
-            end
-
-            require('fzf-lua').files({ cwd = root })
+            require('fzf-lua').files({ cwd = vim.fn.getcwd() })
           end
         '';
-        options.desc = "Find Files in Workspace";
+        options.desc = "Find Files in Current Directory";
       }
       {
         mode = "n";
         key = "<leader>/";
         action.__raw = ''
           function()
-            local root = vim.fn.getcwd()
-            local clients = vim.lsp.get_clients({ bufnr = 0 })
-
-            for _, client in ipairs(clients) do
-              if client.config.root_dir then
-                root = client.config.root_dir
-                break
-              end
-            end
-
-            require('fzf-lua').live_grep({ cwd = root })
+            require('fzf-lua').live_grep({ cwd = vim.fn.getcwd() })
           end
         '';
-        options.desc = "Grep in Workspace";
+        options.desc = "Grep in Current Directory";
       }
     ];
   };

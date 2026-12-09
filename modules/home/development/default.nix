@@ -5,6 +5,20 @@
     ./git.nix
   ];
 
+  home.file.".clang-format".source = (pkgs.formats.yaml { }).generate "clang-format" {
+    BasedOnStyle = "LLVM";
+    IndentWidth = 4;
+    ContinuationIndentWidth = 4;
+    UseTab = "Never";
+    ColumnLimit = 100;
+    BreakBeforeBraces = "Attach";
+    AllowShortFunctionsOnASingleLine = "Empty";
+    AllowShortIfStatementsOnASingleLine = "Never";
+    AllowShortLoopsOnASingleLine = false;
+    BinPackArguments = false;
+    BinPackParameters = false;
+  };
+
   home.packages = with pkgs; [
     # Tools
     postman
@@ -12,6 +26,7 @@
     dbeaver-bin
 
     # C
+    clang-tools
     gcc
     gnumake
 

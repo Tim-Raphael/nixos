@@ -9,6 +9,10 @@
     ./users.nix
   ];
 
+  # Enable documentation.
+  documentation.man.enable = true;
+  documentation.dev.enable = true;
+
   # Some third party binaries need the system dynamic linker.
   programs.nix-ld.enable = true;
 

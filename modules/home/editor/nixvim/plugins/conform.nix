@@ -5,6 +5,7 @@
     extraPackages = lib.mkAfter (
       with pkgs;
       [
+        clang-tools
         biome
         prettierd
         nixfmt
@@ -35,6 +36,8 @@
         };
 
         formatters_by_ft = {
+          c = [ "clang-format" ];
+          cpp = [ "clang-format" ];
           html = [ "biome" ];
           css = [ "biome" ];
           javascript = [ "biome" ];

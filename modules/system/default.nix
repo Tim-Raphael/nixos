@@ -13,6 +13,12 @@
   documentation.man.enable = true;
   documentation.dev.enable = true;
 
+  # Syscall and libc pages live in man-pages, which NixOS does not install by default.
+  environment.systemPackages = [
+    pkgs.man-pages
+    pkgs.man-pages-posix
+  ];
+
   # Some third party binaries need the system dynamic linker.
   programs.nix-ld.enable = true;
 

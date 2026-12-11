@@ -6,17 +6,19 @@
   ];
 
   home.file.".clang-format".source = (pkgs.formats.yaml { }).generate "clang-format" {
-    BasedOnStyle = "LLVM";
-    IndentWidth = 4;
-    ContinuationIndentWidth = 4;
-    UseTab = "Never";
-    ColumnLimit = 100;
-    BreakBeforeBraces = "Attach";
+    AllowAllArgumentsOnNextLine = false;
+    AllowAllParametersOfDeclarationOnNextLine = false;
     AllowShortFunctionsOnASingleLine = "Empty";
     AllowShortIfStatementsOnASingleLine = "Never";
     AllowShortLoopsOnASingleLine = false;
+    BasedOnStyle = "LLVM";
     BinPackArguments = false;
     BinPackParameters = false;
+    BreakBeforeBraces = "Attach";
+    ColumnLimit = 100;
+    ContinuationIndentWidth = 4;
+    IndentWidth = 4;
+    UseTab = "Never";
   };
 
   home.packages = with pkgs; [
@@ -28,6 +30,7 @@
     # C
     clang-tools
     gcc
+    gdb
     gnumake
 
     # Python

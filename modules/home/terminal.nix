@@ -5,6 +5,13 @@
 }:
 
 {
+  programs.fish.enable = true;
+
+  programs.zoxide = {
+    enable = true;
+    enableFishIntegration = true;
+  };
+
   programs.zsh = {
     enable = true;
 

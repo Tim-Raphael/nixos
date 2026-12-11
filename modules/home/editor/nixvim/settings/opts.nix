@@ -31,16 +31,14 @@
     signcolumn = "yes";
     # Scroll offset
     scrolloff = 10;
-    colorcolumn = "81,101";
+    #colorcolumn = "81,101";
     wrap = true;
     linebreak = true;
     breakindent = true;
     showbreak = "ͱ";
     # Skip intro message
     shortmess = "ltToOCFI";
-    # Found out, that this plays nice with darkmode themes, but not the other
-    # way around, so I'm going to leave it on light for now.
-    #background = "light";
+    background = "light";
     winborder = "single";
     # Hopefully fixes some issues I had with vimdiff
     diffopt = [

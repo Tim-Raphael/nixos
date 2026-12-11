@@ -38,6 +38,7 @@
 
           vim.fn.setreg('+', location)
           vim.fn.setreg('"', location)
+          vim.cmd.normal({ args = { "\27" }, bang = true })
         end
       '';
       options = {
@@ -104,6 +105,16 @@
       options = {
         silent = true;
         desc = "Previous Tab";
+      };
+    }
+
+    {
+      key = "<C-w>w";
+      mode = "n";
+      action = ":tabclose<CR>";
+      options = {
+        silent = true;
+        desc = "Close Tab";
       };
     }
   ];

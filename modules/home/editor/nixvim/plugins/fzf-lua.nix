@@ -21,7 +21,10 @@
           vim.tbl_deep_extend(
             "force",
             require("fzf-lua.utils").load_profiles("border-fused", 1).winopts,
-            { preview = { scrollbar = false } }
+            {
+              fullscreen = true,
+              preview = { scrollbar = false },
+            }
           )
         '';
 

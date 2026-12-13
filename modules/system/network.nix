@@ -9,6 +9,8 @@
     plugins = with pkgs; [ networkmanager-openvpn ];
   };
 
+  networking.wireless.enable = true;
+
   networking.firewall = {
     enable = true;
     trustedInterfaces = [

@@ -18,7 +18,11 @@
     indent-blankline = {
       enable = true;
       settings.indent.char = "▏";
-      settings.scope.char = "▏";
+      settings.scope = {
+        char = "▏";
+        show_start = false;
+        show_end = false;
+      };
     };
     indent-o-matic.enable = true;
 

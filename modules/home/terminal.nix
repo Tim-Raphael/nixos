@@ -4,6 +4,39 @@
   ...
 }:
 
+let
+  tmuxStart = pkgs.writeShellScript "tmux-start" ''
+    latestSession=""
+    latestActivity=-1
+    while read -r activity session; do
+      if [ "$activity" -gt "$latestActivity" ]; then
+        latestActivity="$activity"
+        latestSession="$session"
+      fi
+    done < <(${pkgs.tmux}/bin/tmux list-sessions -F '#{session_activity} #{session_id}' 2>/dev/null)
+
+    if [ -n "$latestSession" ]; then
+      exec ${pkgs.tmux}/bin/tmux attach-session -t "$latestSession"
+    fi
+    exec ${pkgs.tmux}/bin/tmux new-session
+  '';
+
+  tmuxWindowName = pkgs.writeShellScript "tmux-window-name" ''
+    directory="$1"
+    repository=$(${pkgs.git}/bin/git -C "$directory" rev-parse --show-toplevel 2>/dev/null)
+    if [ -n "$repository" ]; then
+      directory="$repository"
+      gitDirectory=$(${pkgs.git}/bin/git -C "$directory" rev-parse --absolute-git-dir)
+      commonDirectory=$(${pkgs.git}/bin/git -C "$directory" rev-parse --path-format=absolute --git-common-dir)
+      parentDirectory=$(${pkgs.coreutils}/bin/dirname -- "$repository")
+      collectionDirectory=$(${pkgs.coreutils}/bin/dirname -- "$parentDirectory")
+      if [ "$gitDirectory" != "$commonDirectory" ] || [ "$collectionDirectory" = "$HOME/Workspace/github" ]; then
+        directory="$parentDirectory"
+      fi
+    fi
+    ${pkgs.coreutils}/bin/basename -- "$directory"
+  '';
+in
 {
   programs.fish.enable = true;
 
@@ -47,32 +80,41 @@
     };
   };
 
-  stylix.targets.ghostty.enable = true;
-  programs.ghostty = {
+  stylix.targets.alacritty.enable = true;
+  programs.alacritty = {
     enable = true;
 
-    enableZshIntegration = true;
-
     settings = {
-      command = "${pkgs.zsh}/bin/zsh";
-      cursor-style = "block";
-      cursor-style-blink = false;
-      shell-integration = "zsh";
-      shell-integration-features = "no-cursor,ssh-env,ssh-terminfo";
-
-      keybind = [
-        "ctrl+b>t=new_tab"
-        "ctrl+b>n=next_tab"
-        "ctrl+b>p=previous_tab"
-
-        "ctrl+b>v=new_split:right"
-        "ctrl+b>s=new_split:down"
-
-        "ctrl+b>h=goto_split:left"
-        "ctrl+b>j=goto_split:down"
-        "ctrl+b>k=goto_split:up"
-        "ctrl+b>l=goto_split:right"
-      ];
+      terminal.shell = {
+        program = "${tmuxStart}";
+      };
+      cursor.style = {
+        shape = "Block";
+        blinking = "Never";
+      };
     };
+  };
+
+  stylix.targets.tmux.enable = true;
+  programs.tmux = {
+    enable = true;
+    shell = "${pkgs.zsh}/bin/zsh";
+    terminal = "tmux-256color";
+    mouse = true;
+    extraConfig = ''
+      set -g status-position top
+      set -g automatic-rename on
+      set -g allow-rename off
+      set -g automatic-rename-format '#(${tmuxWindowName} #{q:pane_current_path})'
+      set -as terminal-features ',alacritty:RGB'
+
+      bind-key t new-window -c '#{pane_current_path}'
+      bind-key s split-window -v -c '#{pane_current_path}'
+      bind-key v split-window -h -c '#{pane_current_path}'
+      bind-key h select-pane -L
+      bind-key j select-pane -D
+      bind-key k select-pane -U
+      bind-key l select-pane -R
+    '';
   };
 }

@@ -134,7 +134,6 @@ in
       home.packages = with pkgs; [
         unstable.presenterm
         mermaid-cli
-        ghostty
       ];
       home.file.".config/presenterm/config.yaml".text = ''
         options:

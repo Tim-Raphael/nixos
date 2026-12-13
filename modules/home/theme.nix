@@ -14,6 +14,9 @@ in
   ];
 
   config = {
+    home.packages = [ pkgs.berkeley-mono-nerd ];
+    fonts.fontconfig.enable = true;
+
     stylix = {
       enable = true;
       autoEnable = false;

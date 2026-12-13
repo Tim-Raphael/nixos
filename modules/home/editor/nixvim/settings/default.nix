@@ -7,5 +7,6 @@
     ./keymaps.nix
     ./opts.nix
     ./statusline.nix
+    ./tabs.nix
   ];
 }

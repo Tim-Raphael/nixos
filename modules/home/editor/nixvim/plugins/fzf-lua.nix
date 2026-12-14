@@ -8,6 +8,18 @@
 
     extraConfigLua = ''
       require('fzf-lua').register_ui_select()
+
+      -- Global so the diagnostics keymaps can reach it
+      function _G.diagnostic_namespaces_without_typos()
+        local namespaces = {}
+        for namespace, info in pairs(vim.diagnostic.get_namespaces()) do
+          local is_typos = info.name:match("^nvim%.lsp%.typos_lsp%.") ~= nil
+          if not is_typos then
+            table.insert(namespaces, namespace)
+          end
+        end
+        return namespaces
+      end
     '';
 
     plugins.fzf-lua = {
@@ -54,6 +66,10 @@
           live_sym = "Normal";
         };
 
+        # The previewer resolves every action up front, which makes tsserver fail
+        # on extract refactors that only resolve for an explicit selection
+        lsp.code_actions.previewer = false;
+
         defaults = {
           headers = false;
           cwd_prompt = false;
@@ -85,16 +101,6 @@
         "<leader>j" = {
           action = "jumps";
           options.desc = "Jumplist";
-        };
-
-        "<leader>d" = {
-          action = "diagnostics_document";
-          options.desc = "Document Diagnostics";
-        };
-
-        "<leader>D" = {
-          action = "diagnostics_workspace";
-          options.desc = "Diagnostics";
         };
 
         "<leader>S" = {
@@ -154,6 +160,30 @@
           end
         '';
         options.desc = "Grep in Current Directory";
+      }
+      {
+        mode = "n";
+        key = "<leader>d";
+        action.__raw = ''
+          function()
+            require('fzf-lua').diagnostics_document({
+              namespace = diagnostic_namespaces_without_typos(),
+            })
+          end
+        '';
+        options.desc = "Document Diagnostics";
+      }
+      {
+        mode = "n";
+        key = "<leader>D";
+        action.__raw = ''
+          function()
+            require('fzf-lua').diagnostics_workspace({
+              namespace = diagnostic_namespaces_without_typos(),
+            })
+          end
+        '';
+        options.desc = "Diagnostics";
       }
     ];
   };

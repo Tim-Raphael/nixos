@@ -31,7 +31,6 @@
     };
     audio = {
       noise.enable = true;
-      effects.enable = true;
     };
   };
 

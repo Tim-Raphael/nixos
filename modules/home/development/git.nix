@@ -23,13 +23,9 @@
         editor = "nvim";
       };
       merge = {
-        tool = "diffview";
+        tool = "nvimdiff";
       };
       mergetool = {
-        diffview = {
-          cmd = ''nvim -c 'execute "DiffviewOpen -- " . fnameescape(argv(0))' -- "$MERGED"'';
-          trustExitCode = false;
-        };
         keepBackup = false;
       };
       push = {

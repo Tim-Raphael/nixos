@@ -19,6 +19,7 @@
       enable = true;
       settings.indent.char = "▏";
       settings.scope = {
+        highlight = "IndentBlanklineContextChar";
         char = "▏";
         show_start = false;
         show_end = false;

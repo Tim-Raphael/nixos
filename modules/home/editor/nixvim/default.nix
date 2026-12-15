@@ -1,8 +1,4 @@
-{
-  config,
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 
 {
   imports = [
@@ -11,16 +7,29 @@
     ./plugins
   ];
 
+  stylix.targets.nixvim = {
+    enable = true;
+    transparentBackground = {
+      numberLine = true;
+      signColumn = true;
+    };
+  };
+
   programs.nixvim = {
     enable = true;
     viAlias = true;
     nixpkgs.useGlobalPackages = true;
 
-    # The stylix nixvim target breaks several highlight groups, so the
-    # scheme is resolved by name through the builtins of base16-nvim
-    colorschemes.base16 = {
-      enable = true;
-      colorscheme = config.lib.stylix.colors.slug;
+    highlightOverride = {
+      DiagnosticSignError.link = "DiagnosticError";
+      DiagnosticSignHint.link = "DiagnosticHint";
+      DiagnosticSignInfo.link = "DiagnosticInfo";
+      DiagnosticSignOk.link = "DiagnosticOk";
+      DiagnosticSignWarn.link = "DiagnosticWarn";
+      GitSignsAdd.link = "Added";
+      GitSignsChange.link = "Changed";
+      GitSignsDelete.link = "Removed";
+      GitSignsUntracked.link = "DiagnosticInfo";
     };
   };
 }

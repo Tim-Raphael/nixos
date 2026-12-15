@@ -37,7 +37,12 @@
     python3
 
     # Rust
-    rust-bin.stable.latest.default
+    (rust-bin.stable.latest.default.override {
+      targets = [
+        "wasm32-unknown-unknown"
+        "x86_64-unknown-linux-gnu"
+      ];
+    })
     wasm-pack
 
     # Web

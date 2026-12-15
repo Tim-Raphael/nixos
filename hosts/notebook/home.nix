@@ -8,6 +8,4 @@
   };
 
   imports = [ ../../modules/home/default.nix ];
-
-  i3status.power.battery.path = "/sys/class/power_supply/BAT1/uevent";
 }

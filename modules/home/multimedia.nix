@@ -35,7 +35,9 @@ in
 
       libreoffice.enable = mkEnableOption "LibreOffice suite";
       latex.enable = mkEnableOption "LaTeX distribution and tools";
-      notes.enable = mkEnableOption "note-taking tools (Obsidian, Xournal++, Zotero with Better BibTeX)";
+      notes.enable = mkEnableOption "note-taking tools (Obsidian, Xournal++)";
+      # Zotero still depends on the unsupported Firefox ESR 140 runtime.
+      zotero.enable = mkEnableOption "Zotero with Better BibTeX";
       pdf.enable = mkEnableOption "PDF manipulation tools";
       pandoc.enable = mkEnableOption "Pandoc document converter";
       presentation.enable = mkEnableOption "Presenterm";
@@ -87,24 +89,7 @@ in
 
     (mkIf cfg.office.latex.enable {
       home.packages = with pkgs; [
-        (texlive.combine {
-          inherit (texlive)
-            apa
-            biblatex
-            biblatex-apa
-            csquotes
-            glossaries
-            fontaxes
-            hyphenat
-            latexindent
-            latexmk
-            lipsum
-            listing
-            plex
-            scheme-full
-            textpos
-            ;
-        })
+        texliveFull
         setzer
       ];
     })
@@ -117,8 +102,11 @@ in
       home.packages = with pkgs; [
         obsidian
         xournalpp
-        zoteroWithBetterBibtex
       ];
+    })
+
+    (mkIf cfg.office.zotero.enable {
+      home.packages = [ zoteroWithBetterBibtex ];
     })
 
     (mkIf cfg.office.pdf.enable {

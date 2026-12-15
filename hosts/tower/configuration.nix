@@ -24,14 +24,9 @@ in
     privateKeyFile = "/root/wireguard/keys/lumen.private";
   };
 
-  users.remote = {
-    enable = true;
-    authorizedKeys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINJI8PUBN58NGVjS+rGLber2B0CBSAFA96DsfHGxv+WD raphael" # Work
-    ];
-  };
-
-  users.users.remote.extraGroups = [ "docker" ];
+  users.users.raphael.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINJI8PUBN58NGVjS+rGLber2B0CBSAFA96DsfHGxv+WD raphael" # Work
+  ];
 
   home-manager = {
     extraSpecialArgs = {
@@ -48,7 +43,6 @@ in
         user = "root";
         userDir = "/root";
       };
-      "remote" = import ./home-remote.nix;
     };
   };
 }

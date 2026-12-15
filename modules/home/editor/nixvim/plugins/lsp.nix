@@ -15,7 +15,17 @@
           };
           clangd.enable = true;
           cssls.enable = true;
-          vtsls.enable = true;
+          vtsls = {
+            enable = true;
+            settings.typescript.inlayHints = {
+              parameterNames.enabled = "all";
+              parameterTypes.enabled = true;
+              variableTypes.enabled = true;
+              propertyDeclarationTypes.enabled = true;
+              functionLikeReturnTypes.enabled = true;
+              enumMemberValues.enabled = true;
+            };
+          };
           eslint.enable = true;
           html.enable = true;
           lua_ls.enable = true;

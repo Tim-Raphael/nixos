@@ -103,7 +103,7 @@ in
   stylix.targets.tmux.enable = true;
   programs.tmux = {
     enable = true;
-    shell = "${pkgs.zsh}/bin/zsh";
+    shell = "${pkgs.fish}/bin/fish";
     terminal = "tmux-256color";
     mouse = true;
     keyMode = "vi";

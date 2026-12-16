@@ -24,8 +24,6 @@ in
 
       base16Scheme = "${pkgs.base16-schemes}/share/themes/nord-light.yaml";
 
-      targets.gnome.enable = false;
-
       fonts = {
         monospace = {
           name = "BerkeleyMono Nerd Font";

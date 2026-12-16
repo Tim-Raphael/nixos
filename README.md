@@ -31,3 +31,14 @@ Contains reusable modules organnized into `home-manager` and `system`.
 ### `overlays`
 
 Contains Nix overlays.
+
+## Validation
+
+Run `nix flake check` before committing.
+CI runs the same command to validate the flake outputs.
+This skips host evaluation and source formatting checks.
+Host configurations require local hardware files or private SSH access.
+Use `--impure` when evaluating or rebuilding a host, for example
+`nixos-rebuild build --flake .#work --impure`.
+
+Use `nix fmt -- path/to/file.nix` to fix formatting errors.

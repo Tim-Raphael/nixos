@@ -34,8 +34,8 @@
       alias = {
         quicksave = "!f(){ git add . && git commit && git push; };f";
         qs = "!f(){ git add . && git commit && git push; };f";
-        savepoint = "!f(){ git add . &&  pre-commit && git commit && git push; };f";
-        sp = "!f(){ git add . &&  pre-commit && git commit && git push; };f";
+        savepoint = "!f(){ git add . && nix flake check && git commit && git push; };f";
+        sp = "!f(){ git add . && nix flake check && git commit && git push; };f";
       };
     };
     includes = [

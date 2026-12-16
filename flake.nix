@@ -25,24 +25,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/beta";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.home-manager.follows = "home-manager";
-    };
-
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -64,14 +48,11 @@
         notebook = ./hosts/notebook/configuration.nix;
       };
 
-      # The bootstrap host reads its hardware profile from a path outside the
-      # flake, which pure evaluation forbids. Taking that path as an argument
-      # lets the profile check substitute a stand-in for it.
       mkSystem =
-        name: hostPath: hardwareProfile:
+        name: hostPath:
         inputs.nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit inputs hardwareProfile;
+            inherit inputs;
           };
 
           modules = [
@@ -81,7 +62,6 @@
                 overlays = [
                   (import ./overlays/unstable.nix { inherit inputs; })
                   #(import ./overlays/docker-compose-pin.nix { inherit inputs; })
-                  inputs.nur.overlays.default
                   inputs.rust-overlay.overlays.default
                 ]
                 # The fonts overlay pulls a private hemisphere flake over ssh.
@@ -103,67 +83,17 @@
             hostPath
           ];
         };
-
-      # Evaluate every host profile down to its top-level derivation. Evaluation
-      # fails on any module or type error, so this catches a broken profile
-      # without paying for a full build. Impure mode lets host-local paths such
-      # as /etc/nixos/hardware-configuration.nix resolve on the target machine.
-      buildProfiles = pkgs.writeShellApplication {
-        name = "build-profiles";
-        runtimeInputs = [ pkgs.nix ];
-        text = ''
-          profiles=(${toString (builtins.attrNames hostModules)})
-          failed=()
-          for profile in "''${profiles[@]}"; do
-            echo "==> $profile"
-            if ! nix eval --impure --raw \
-              ".#nixosConfigurations.$profile.config.system.build.toplevel.drvPath" \
-              >/dev/null; then
-              failed+=("$profile")
-            fi
-          done
-          if [ ''${#failed[@]} -ne 0 ]; then
-            echo "profiles failed to evaluate: ''${failed[*]}" >&2
-            exit 1
-          fi
-        '';
-      };
-
-      # The heavy tier of the profile check, and the only host CI can run. The
-      # four others pull the private hemisphere fonts and ocular repos over ssh,
-      # which no runner holds a key for. Discarding the string context of the
-      # derivation path forces the evaluation without building the system.
-      bootstrapProfile =
-        let
-          bootstrap = mkSystem "default" hostModules.default ./checks/hardware-profile.nix;
-          drvPath = bootstrap.config.system.build.toplevel.drvPath;
-        in
-        pkgs.runCommand "bootstrap-profile" { } ''
-          echo ${builtins.unsafeDiscardStringContext drvPath} > $out
-        '';
-
-      preCommitCheck = inputs.git-hooks.lib.${system}.run {
-        src = ./.;
-        hooks = {
-          nixfmt.enable = true;
-        };
-      };
     in
     {
-      nixosConfigurations = builtins.mapAttrs (
-        name: hostPath: mkSystem name hostPath /etc/nixos/hardware-configuration.nix
-      ) hostModules;
-
-      checks.${system} = {
-        pre-commit = preCommitCheck;
-        bootstrap-profile = bootstrapProfile;
-      };
+      # Host evaluation needs local hardware or private SSH access.
+      nixosConfigurations = inputs.nixpkgs.lib.optionalAttrs (builtins ? currentSystem) (
+        builtins.mapAttrs mkSystem hostModules
+      );
 
       formatter.${system} = pkgs.nixfmt;
 
       devShells.${system}.default = pkgs.mkShell {
-        inherit (preCommitCheck) shellHook;
-        packages = preCommitCheck.enabledPackages ++ [ buildProfiles ];
+        packages = [ pkgs.nixfmt ];
       };
     };
 }

@@ -1,13 +1,8 @@
-{ inputs, ... }:
-
 let
   firefox = "firefox.desktop";
 in
 {
-  imports = [ inputs.zen-browser.homeModules.beta ];
-
   programs.chromium.enable = true;
-  programs.zen-browser.enable = true;
 
   home.sessionVariables.BROWSER = "firefox";
 

@@ -36,9 +36,7 @@ Contains Nix overlays.
 
 Run `nix flake check` before committing.
 CI runs the same command to validate the flake outputs.
-This skips host evaluation and source formatting checks.
-Host configurations require local hardware files or private SSH access.
-Use `--impure` when evaluating or rebuilding a host, for example
-`nixos-rebuild build --flake .#work --impure`.
+The check evaluates all four machine profiles and requires access to private SSH inputs.
+Only the default bootstrap profile needs `--impure` to read local hardware settings.
 
 Use `nix fmt -- path/to/file.nix` to fix formatting errors.

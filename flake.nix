@@ -41,11 +41,14 @@
       pkgs = import inputs.nixpkgs { inherit system; };
 
       hostModules = {
-        default = ./hosts/default/configuration.nix;
         work = ./hosts/work/configuration.nix;
         thinkpad = ./hosts/thinkpad/configuration.nix;
         tower = ./hosts/tower/configuration.nix;
         notebook = ./hosts/notebook/configuration.nix;
+      }
+      // inputs.nixpkgs.lib.optionalAttrs (builtins ? currentSystem) {
+        # The bootstrap profile imports hardware settings from /etc/nixos.
+        default = ./hosts/default/configuration.nix;
       };
 
       mkSystem =
@@ -61,7 +64,6 @@
               nixpkgs = {
                 overlays = [
                   (import ./overlays/unstable.nix { inherit inputs; })
-                  #(import ./overlays/docker-compose-pin.nix { inherit inputs; })
                   inputs.rust-overlay.overlays.default
                 ]
                 # The fonts overlay pulls a private hemisphere flake over ssh.
@@ -85,10 +87,7 @@
         };
     in
     {
-      # Host evaluation needs local hardware or private SSH access.
-      nixosConfigurations = inputs.nixpkgs.lib.optionalAttrs (builtins ? currentSystem) (
-        builtins.mapAttrs mkSystem hostModules
-      );
+      nixosConfigurations = builtins.mapAttrs mkSystem hostModules;
 
       formatter.${system} = pkgs.nixfmt;
 

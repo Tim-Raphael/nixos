@@ -18,6 +18,8 @@ in
     inputs.home-manager.nixosModules.home-manager
   ];
 
+  networking.networkmanager.wifi.powersave = false;
+
   ocular.vpn = {
     enable = true;
     peer = vpn.peers.lumen;

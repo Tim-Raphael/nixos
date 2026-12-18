@@ -1,4 +1,4 @@
-{ config, ... }:
+{ ... }:
 
 {
   programs.nixvim = {
@@ -14,33 +14,7 @@
       };
     }) 10;
 
-    highlight = {
-      TabLine = {
-        fg = "#${config.lib.stylix.colors.base05}";
-        underline = false;
-      };
-      TabLineSel = {
-        fg = "#${config.lib.stylix.colors.base0A}";
-        bold = false;
-      };
-    };
-
     extraConfigLua = ''
-      local function update_tab_background()
-        local status = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false })
-        for _, name in ipairs({ "TabLine", "TabLineSel", "TabLineFill" }) do
-          local highlight = vim.api.nvim_get_hl(0, { name = name, link = false })
-          highlight.bg = status.bg
-          vim.api.nvim_set_hl(0, name, highlight)
-        end
-      end
-
-      vim.api.nvim_create_autocmd("ColorScheme", {
-        group = vim.api.nvim_create_augroup("TabBackground", { clear = true }),
-        callback = update_tab_background,
-      })
-      update_tab_background()
-
       function _G.tmux_tabline()
         local parts = {}
         local current_tab = vim.api.nvim_get_current_tabpage()

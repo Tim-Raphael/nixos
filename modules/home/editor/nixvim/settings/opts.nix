@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   programs.nixvim.opts = {
@@ -38,7 +38,7 @@
     showbreak = "ͱ";
     # Skip intro message
     shortmess = "ltToOCFI";
-    background = "light";
+    background = if config.stylix.polarity == "dark" then "dark" else "light";
     winborder = "single";
     # Hopefully fixes some issues I had with vimdiff
     diffopt = [

@@ -23,10 +23,11 @@
         editor = "nvim";
       };
       merge = {
-        tool = "nvimdiff";
+        tool = "diffview";
       };
       mergetool = {
         keepBackup = false;
+        diffview.cmd = ''MERGED="$MERGED" nvim -c "lua require('diffview').open({'--', vim.env.MERGED})"'';
       };
       push = {
         default = "current";

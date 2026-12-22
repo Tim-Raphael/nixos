@@ -1,6 +1,34 @@
-{ ... }:
+{ config, lib, ... }:
 
+let
+  colors = config.lib.stylix.colors;
+
+  tint =
+    accent: percent:
+    let
+      channel =
+        component:
+        let
+          background = lib.toInt colors."base00-rgb-${component}";
+          foreground = lib.toInt colors."${accent}-rgb-${component}";
+          value = builtins.div (background * (100 - percent) + foreground * percent) 100;
+        in
+        lib.fixedWidthString 2 "0" (lib.toHexString value);
+    in
+    "#${channel "r"}${channel "g"}${channel "b"}";
+
+  added = tint "base0B";
+  removed = tint "base08";
+in
 {
+  programs.nixvim.highlight = {
+    DiffAdd.bg = added 20;
+    DiffDelete.bg = removed 20;
+    DiffChange.link = "DiffAdd";
+    DiffText.bg = removed 45;
+    DiffTextAdd.bg = added 45;
+  };
+
   programs.nixvim.plugins = {
     diffview = {
       enable = true;
@@ -8,6 +36,24 @@
         view.merge_tool.layout = "diff3_mixed";
         hooks.diff_buf_win_enter.__raw = ''
           function(_, win, ctx)
+            if vim.startswith(ctx.layout_name, "diff2") then
+              local line = "DiffAdd"
+              local text = "DiffTextAdd"
+              if ctx.symbol == "a" then
+                line = "DiffDelete"
+                text = "DiffText"
+              end
+
+              vim.wo[win].winhighlight = table.concat({
+                "DiffAdd:" .. line,
+                "DiffChange:" .. line,
+                "DiffText:" .. text,
+                "DiffTextAdd:" .. text,
+                "DiffDelete:DiffviewDiffDeleteDim",
+              }, ",")
+              return
+            end
+
             if ctx.layout_name ~= "diff3_mixed" then
               return
             end

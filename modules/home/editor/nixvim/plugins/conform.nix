@@ -14,7 +14,7 @@
         buf
         # Optional but useful for dictionary/spell completion docs.
         wordnet
-        #yamlfmt
+        yamlfmt
         (rust-bin.selectLatestNightlyWith (
           toolchain:
           toolchain.default.override {

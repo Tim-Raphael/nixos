@@ -22,6 +22,9 @@ multiword files such as `hardware-configuration.nix`. Keep comments short and ex
 why a setting is necessary. Register new hosts in `hostModules` and stage new
 files before evaluating the flake so Nix can see them.
 
+Always use colors from the active Stylix palette. Derive any additional shades
+from that palette. Never hardcode color values.
+
 ## Testing
 
 Run `nix flake check` to validate the flake outputs.

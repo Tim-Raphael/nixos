@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   colors = config.lib.stylix.colors;
@@ -19,75 +24,83 @@ let
 
   added = tint "base0B";
   removed = tint "base08";
+
+  # Neovim ignores scrollbind for wheel events over an unfocused window.
+  wheel = key: scroll: {
+    inherit key;
+    mode = [
+      "n"
+      "x"
+      "i"
+    ];
+    options.expr = true;
+    action.__raw = ''
+      function()
+        local target = vim.fn.getmousepos().winid
+        if not vim.wo.scrollbind or target == 0 or not vim.wo[target].scrollbind then
+          return "${key}"
+        end
+
+        local lines = vim.o.mousescroll:match("ver:(%d+)")
+        local keys = string.rep("${scroll}", tonumber(lines) or 3)
+        if vim.fn.mode() == "i" then
+          return "<Cmd>normal! " .. keys .. "<CR>"
+        end
+
+        return keys
+      end
+    '';
+  };
 in
 {
+  programs.nixvim.extraPlugins = [
+    (pkgs.vimUtils.buildVimPlugin {
+      pname = "review.nvim";
+      version = "1.14.1";
+      src = pkgs.fetchFromGitHub {
+        owner = "georgeguimaraes";
+        repo = "review.nvim";
+        rev = "36de4cb8bc2899a596a55dc3e9dafe2839ebfe5e";
+        hash = "sha256-stCl9sFDG5d7ScOVZoDhaWpNymbSkjC822KfzJ2p9M4=";
+      };
+      dependencies = [ pkgs.vimPlugins.nui-nvim ];
+      checkInputs = [ config.programs.nixvim.plugins.codediff.package ];
+    })
+  ];
+
+  programs.nixvim.extraConfigLua = ''
+    require("review").setup({})
+  '';
+
   programs.nixvim.highlight = {
-    DiffAdd.bg = added 20;
-    DiffDelete.bg = removed 20;
-    DiffChange.link = "DiffAdd";
-    DiffText.bg = removed 45;
-    DiffTextAdd.bg = added 45;
+    ReviewNoteLine.bg = tint "base0D" 20;
+    ReviewSuggestionLine.bg = tint "base0B" 20;
+    ReviewIssueLine.bg = tint "base0A" 20;
+    ReviewPraiseLine.bg = tint "base0E" 20;
   };
 
+  programs.nixvim.keymaps = [
+    (wheel "<ScrollWheelUp>" "<C-y>")
+    (wheel "<ScrollWheelDown>" "<C-e>")
+  ];
+
   programs.nixvim.plugins = {
-    diffview = {
+    codediff = {
       enable = true;
-      settings = {
-        view.merge_tool.layout = "diff3_mixed";
-        hooks.diff_buf_win_enter.__raw = ''
-          function(_, win, ctx)
-            if vim.startswith(ctx.layout_name, "diff2") then
-              local line = "DiffAdd"
-              local text = "DiffTextAdd"
-              if ctx.symbol == "a" then
-                line = "DiffDelete"
-                text = "DiffText"
-              end
-
-              vim.wo[win].winhighlight = table.concat({
-                "DiffAdd:" .. line,
-                "DiffChange:" .. line,
-                "DiffText:" .. text,
-                "DiffTextAdd:" .. text,
-                "DiffDelete:DiffviewDiffDeleteDim",
-              }, ",")
-              return
-            end
-
-            if ctx.layout_name ~= "diff3_mixed" then
-              return
-            end
-
-            local labels = { a = "Local", b = "Merged", c = "Remote" }
-            vim.wo[win].winbar = labels[ctx.symbol]
-            if ctx.symbol ~= "b" then
-              return
-            end
-
-            vim.schedule(function()
-              local view = require("diffview.lib").get_current_view()
-              if not view or not vim.api.nvim_win_is_valid(win) or view.cur_layout.b.id ~= win then
-                return
-              end
-
-              local layout = view.cur_layout
-              view.panel:close()
-              local localWin = layout.a.id
-              local remoteWin = layout.c.id
-              local left = vim.api.nvim_win_get_position(localWin)[2]
-              local right = vim.api.nvim_win_get_position(remoteWin)[2]
-              if left < right then
-                vim.api.nvim_win_call(localWin, function()
-                  vim.cmd("wincmd x")
-                end)
-              end
-
-              vim.api.nvim_win_set_width(remoteWin, math.floor(vim.o.columns / 2))
-              vim.api.nvim_win_set_height(win, math.floor(vim.o.lines / 3))
-              vim.api.nvim_set_current_win(win)
-            end)
-          end
+      # CodeDiff binds input-only actions in the result pane too.
+      package = pkgs.vimPlugins.codediff-nvim.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace lua/codediff/ui/conflict/keymaps.lua \
+            --replace-fail 'local RESULT_ONLY_ACTIONS = {' 'local RESULT_ONLY_ACTIONS = {
+              { key = "accept_current", fn = resolution.diffget_current, desc = "Accept ours" },
+              { key = "accept_incoming", fn = resolution.diffget_incoming, desc = "Accept theirs" },'
         '';
+      });
+      settings.highlights = {
+        line_insert = added 20;
+        line_delete = removed 20;
+        char_insert = added 45;
+        char_delete = removed 45;
       };
     };
     gitsigns.enable = true;

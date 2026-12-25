@@ -1,6 +1,15 @@
-{ ... }:
+{ config, ... }:
 
 {
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      light = config.stylix.polarity == "light";
+      side-by-side = true;
+    };
+  };
+
   programs.git = {
     enable = true;
     ignores = [
@@ -23,11 +32,12 @@
         editor = "nvim";
       };
       merge = {
-        tool = "diffview";
+        tool = "codediff";
       };
       mergetool = {
         keepBackup = false;
-        diffview.cmd = ''MERGED="$MERGED" nvim -c "lua require('diffview').open({'--', vim.env.MERGED})"'';
+        # CodeDiff opens Result after the input panes have jumped to the first change.
+        codediff.cmd = ''nvim -c 'lua vim.cmd.CodeDiff("--exit-on-close", "merge", vim.fn.expand("%:p"))' -c "normal! zt" -c syncbind -- "$MERGED"'';
       };
       push = {
         default = "current";

@@ -16,6 +16,7 @@
 - Do not program to an interface
 
 # Writing
+- Start every GitHub and GitLab comment with 🌱 followed by a space.
 - Never use ":" or "—" in a sentence
 - Every sentence that you write should contain information
 - Always adhere to technical writing best-practices

@@ -35,26 +35,34 @@
           timeoutMs = 500;
         };
 
-        formatters_by_ft = {
-          c = [ "clang-format" ];
-          cpp = [ "clang-format" ];
-          html = [ "biome" ];
-          css = [ "biome" ];
-          javascript = [ "biome" ];
-          javascriptreact = [ "biome" ];
-          #typescript = [ "biome" ]; # Work
-          #typescriptreact = [ "biome" ]; # Work
-          typescript = [ "prettierd" ]; # Work
-          typescriptreact = [ "prettierd" ]; # Work
-          nix = [ "nixfmt" ];
-          rust = [ "rustfmt" ];
-          toml = [ "taplo" ];
-          markdown = [ "biome" ];
-          yaml = [ "yamlfmt" ];
-          bash = [ "shfmt" ];
-          sh = [ "shfmt" ];
-          proto = [ "buf" ];
-        };
+        formatters.prettierd.require_cwd = true;
+
+        formatters_by_ft =
+          let
+            prettierOrBiome = {
+              __unkeyed_1 = "prettierd";
+              __unkeyed_2 = "biome";
+              stop_after_first = true;
+            };
+          in
+          {
+            c = [ "clang-format" ];
+            cpp = [ "clang-format" ];
+            html = prettierOrBiome;
+            css = prettierOrBiome;
+            javascript = prettierOrBiome;
+            javascriptreact = prettierOrBiome;
+            typescript = prettierOrBiome;
+            typescriptreact = prettierOrBiome;
+            nix = [ "nixfmt" ];
+            rust = [ "rustfmt" ];
+            toml = [ "taplo" ];
+            markdown = prettierOrBiome;
+            yaml = [ "yamlfmt" ];
+            bash = [ "shfmt" ];
+            sh = [ "shfmt" ];
+            proto = [ "buf" ];
+          };
       };
     };
   };

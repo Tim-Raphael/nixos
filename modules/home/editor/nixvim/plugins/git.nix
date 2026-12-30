@@ -80,6 +80,51 @@ in
   };
 
   programs.nixvim.keymaps = [
+    {
+      mode = "n";
+      key = "<leader>Rr";
+      action = "<cmd>Review<cr>";
+      options.desc = "Review working tree";
+    }
+    {
+      mode = "n";
+      key = "<leader>Rc";
+      action = "<cmd>Review commits<cr>";
+      options.desc = "Review commits";
+    }
+    {
+      mode = "n";
+      key = "<leader>Rb";
+      action = "<cmd>Review branch<cr>";
+      options.desc = "Review branch";
+    }
+    {
+      mode = [
+        "n"
+        "v"
+      ];
+      key = "<leader>Rn";
+      action = ":Review note<cr>";
+      options.desc = "Add review note";
+    }
+    {
+      mode = "n";
+      key = "<leader>Re";
+      action = "<cmd>Review edit<cr>";
+      options.desc = "Edit review comment";
+    }
+    {
+      mode = "n";
+      key = "<leader>Rd";
+      action = "<cmd>Review delete<cr>";
+      options.desc = "Delete review comment";
+    }
+    {
+      mode = "n";
+      key = "<leader>Rx";
+      action = "<cmd>Review export<cr>";
+      options.desc = "Export review";
+    }
     (wheel "<ScrollWheelUp>" "<C-y>")
     (wheel "<ScrollWheelDown>" "<C-e>")
   ];
@@ -96,6 +141,11 @@ in
               { key = "accept_incoming", fn = resolution.diffget_incoming, desc = "Accept theirs" },'
         '';
       });
+      settings.explorer = {
+        view_mode = "tree";
+        flatten_dirs = false;
+      };
+      settings.history.view_mode = "tree";
       settings.highlights = {
         line_insert = added 20;
         line_delete = removed 20;

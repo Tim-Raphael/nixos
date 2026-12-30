@@ -1,23 +1,10 @@
-let
-  firefox = "firefox.desktop";
-in
+{ pkgs, ... }:
+
 {
   programs.chromium.enable = true;
-
-  home.sessionVariables.BROWSER = "firefox";
-
-  xdg.mimeApps = {
+  programs.firefox = {
     enable = true;
-    defaultApplications = {
-      "text/html" = firefox;
-      "application/xhtml+xml" = firefox;
-      "x-scheme-handler/http" = firefox;
-      "x-scheme-handler/https" = firefox;
-      "x-scheme-handler/about" = firefox;
-      "x-scheme-handler/unknown" = firefox;
-    };
+    package = pkgs.unstable.firefox;
+    configPath = ".mozilla/firefox";
   };
-
-  # Firefox writes its own mimeapps.list, which would block activation.
-  xdg.configFile."mimeapps.list".force = true;
 }

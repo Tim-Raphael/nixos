@@ -13,16 +13,19 @@ in
   imports = [
     ./hardware-configuration.nix
     ../../modules/system/default.nix
-    inputs.ocular.nixosModules.vpn
+    inputs.ocular.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
   ];
 
   local.workServices.enable = true;
 
-  ocular.vpn = {
+  ocular = {
     enable = true;
-    peer = vpn.peers.void;
-    privateKeyFile = "/root/wireguard/keys/void.private";
+    vpn = {
+      enable = true;
+      peer = vpn.peers.void;
+      privateKeyFile = "/root/wireguard/keys/void.private";
+    };
   };
 
   home-manager = {

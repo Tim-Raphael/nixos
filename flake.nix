@@ -75,9 +75,9 @@
                   allowBroken = true;
                   allowUnfree = true;
                   allowUnsupportedSystem = true;
-                  # Required by nheko
+                  # Zotero 10.0.10 requires Firefox ESR 140.
                   permittedInsecurePackages = [
-                    "olm-3.2.16"
+                    "firefox-esr-140-bin-unwrapped-140.17.0esr"
                   ];
                 };
               };

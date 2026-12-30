@@ -24,6 +24,7 @@
       notes.enable = true;
       latex.enable = true;
       presentation.enable = true;
+      zotero.enable = true;
     };
     video = {
       vlc.enable = true;

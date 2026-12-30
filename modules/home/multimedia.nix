@@ -8,16 +8,19 @@
 with lib;
 let
   cfg = config.multimedia;
-  betterBibtex = pkgs.fetchurl {
-    url = "https://github.com/retorquere/zotero-better-bibtex/releases/download/v9.0.71/zotero-better-bibtex-9.0.71.xpi";
-    hash = "sha256-v2GhaQ3IorerCb6d4siZhvT7bUlcgkB9ibECsm+6qdU=";
+  zotero = pkgs.zotero.override {
+    # The archived snapshot is rate limited.
+    fetchurl =
+      args:
+      if args.name or null == "firefox-onecrl" then
+        pkgs.fetchurl {
+          name = args.name;
+          url = "https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
+          hash = "sha256-AN/b+BH/VVY+pgzBKeig7tMX7997gKiRC6koHDo6uNQ=";
+        }
+      else
+        pkgs.fetchurl args;
   };
-  zoteroWithBetterBibtex = pkgs.zotero.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      install -Dm444 ${betterBibtex} \
-        "$out/lib/distribution/extensions/better-bibtex@iris-advies.com.xpi"
-    '';
-  });
 in
 {
   options.multimedia = {
@@ -36,8 +39,7 @@ in
       libreoffice.enable = mkEnableOption "LibreOffice suite";
       latex.enable = mkEnableOption "LaTeX distribution and tools";
       notes.enable = mkEnableOption "note-taking tools (Obsidian, Xournal++)";
-      # Zotero still depends on the unsupported Firefox ESR 140 runtime.
-      zotero.enable = mkEnableOption "Zotero with Better BibTeX";
+      zotero.enable = mkEnableOption "Zotero";
       pdf.enable = mkEnableOption "PDF manipulation tools";
       pandoc.enable = mkEnableOption "Pandoc document converter";
       presentation.enable = mkEnableOption "Presenterm";
@@ -95,9 +97,6 @@ in
     })
 
     (mkIf cfg.office.notes.enable {
-      home.file."Zotero/storage".source = config.lib.file.mkOutOfStoreSymlink (
-        "${config.home.homeDirectory}/Workspace/github/notes/main/literature/zotero"
-      );
 
       home.packages = with pkgs; [
         obsidian
@@ -106,7 +105,9 @@ in
     })
 
     (mkIf cfg.office.zotero.enable {
-      home.packages = [ zoteroWithBetterBibtex ];
+      home.file."Zotero/storage".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Workspace/github/notes/main/literature/zotero";
+      home.packages = [ zotero ];
     })
 
     (mkIf cfg.office.pdf.enable {

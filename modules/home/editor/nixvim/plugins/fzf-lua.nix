@@ -114,8 +114,8 @@
         };
 
         "<leader>?" = {
-          action = "commands";
-          options.desc = "Command Palette";
+          action = "keymaps";
+          options.desc = "Keymaps";
         };
 
         "gd" = {

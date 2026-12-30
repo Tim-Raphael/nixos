@@ -17,6 +17,9 @@
 
 # Writing
 - Start every GitHub and GitLab comment with 🌱 followed by a space.
+- Omit the Verification section from pull request descriptions.
+- Omit local preview instructions and localhost links from pull request descriptions.
+- Always show a diff of the changes you make and explain why you made them.
 - Never use ":" or "—" in a sentence
 - Every sentence that you write should contain information
 - Always adhere to technical writing best-practices

@@ -4,23 +4,6 @@
   ...
 }:
 
-let
-  tmuxStart = pkgs.writeShellScript "tmux-start" ''
-    latestSession=""
-    latestActivity=-1
-    while read -r activity session; do
-      if [ "$activity" -gt "$latestActivity" ]; then
-        latestActivity="$activity"
-        latestSession="$session"
-      fi
-    done < <(${pkgs.tmux}/bin/tmux list-sessions -F '#{session_activity} #{session_id}' 2>/dev/null)
-
-    if [ -n "$latestSession" ]; then
-      exec ${pkgs.tmux}/bin/tmux attach-session -t "$latestSession"
-    fi
-    exec ${pkgs.tmux}/bin/tmux new-session
-  '';
-in
 {
   programs.zoxide = {
     enable = true;
@@ -88,9 +71,6 @@ in
     enable = true;
 
     settings = {
-      terminal.shell = {
-        program = "${tmuxStart}";
-      };
       cursor.style = {
         shape = "Block";
         blinking = "Never";
@@ -98,9 +78,9 @@ in
     };
   };
 
-  stylix.targets.tmux.enable = true;
+  stylix.targets.tmux.enable = false;
   programs.tmux = {
-    enable = true;
+    enable = false;
     shell = "${pkgs.zsh}/bin/zsh";
     terminal = "tmux-256color";
     mouse = true;

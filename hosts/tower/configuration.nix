@@ -10,6 +10,9 @@ in
 {
   system.stateVersion = "25.11";
 
+  # Emulate system to deployment on another architecture
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+
   imports = [
     ./hardware-configuration.nix
     ../../modules/system/default.nix

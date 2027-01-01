@@ -606,11 +606,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1718160348,
-        "narHash": "sha256-9YrUjdztqi4Gz8n3mBuqvCkMo4ojrA6nASwyIKWMpus=",
-        "owner": "nixos",
+        "lastModified": 1785602060,
+        "narHash": "sha256-z7D96eESRM4CPV/XtwpwFn8IDdfLAmxz6lVWrGYXvR4=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "57d6973abba7ea108bac64ae7629e7431e0199b6",
+        "rev": "a5cbcfe954791221bfffe2307f7d1a1bf61a871e",
         "type": "github"
       },
       "original": {
@@ -622,11 +622,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1702151865,
-        "narHash": "sha256-9VAt19t6yQa7pHZLDbil/QctAgVsA66DLnzdRGqDisg=",
-        "owner": "nixos",
+        "lastModified": 1785602060,
+        "narHash": "sha256-z7D96eESRM4CPV/XtwpwFn8IDdfLAmxz6lVWrGYXvR4=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "666fc80e7b2afb570462423cb0e1cf1a3a34fedd",
+        "rev": "a5cbcfe954791221bfffe2307f7d1a1bf61a871e",
         "type": "github"
       },
       "original": {
@@ -693,11 +693,11 @@
         "zwanzig-grad": "zwanzig-grad"
       },
       "locked": {
-        "lastModified": 1798574895,
-        "narHash": "sha256-XFi7ftyfIso6xBmjhduH6NjC+WhPueX6wC0uMbznbxA=",
+        "lastModified": 1798713890,
+        "narHash": "sha256-ImHAnl/UVxrD8DpnTL8txP+l9YINS2Obv6G10bTLE1I=",
         "ref": "refs/heads/main",
-        "rev": "8b765b77288abe7015065ddf1b904fc5b1f63ef5",
-        "revCount": 95,
+        "rev": "3763feb6424826d99301958bf62778c498b98c79",
+        "revCount": 108,
         "type": "git",
         "url": "ssh://git@github.com/hemisphere-systems/ocular"
       },
@@ -754,11 +754,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1719814891,
-        "narHash": "sha256-39H2FZuUwK4RAGcAAAC8JvzxGPQzezYnLEQ3x61Sevo=",
+        "lastModified": 1755034457,
+        "narHash": "sha256-UC1jvjFroVYa54Z1/mTNS4K71T3jB3Cszo8RpV1+AYU=",
         "ref": "refs/heads/main",
-        "rev": "44dd5e2ca7f909789f1295e961de5bb2d33f005e",
-        "revCount": 1,
+        "rev": "8070e4de1376169a899619a3a6149be93c7a9a92",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://git@github.com/hemisphere-studio/pixel"
       },
@@ -1131,17 +1131,17 @@
         "pixel": "pixel_3"
       },
       "locked": {
-        "lastModified": 1776611501,
-        "narHash": "sha256-XloeqRrc1oRZkGAeToRs54QbSydDHV62RJ0SpGh+qCs=",
+        "lastModified": 1787566124,
+        "narHash": "sha256-X3EgpGZqIfyVgn+2qESaBJ4iwuLttcZjUWgx2mFLMS0=",
         "ref": "refs/heads/main",
-        "rev": "78bfe6557bfe66515aeeb63cb3543759ead92af9",
-        "revCount": 50,
+        "rev": "59ec4af9cf0369a4cfc543691f70849c0c317b6d",
+        "revCount": 63,
         "type": "git",
-        "url": "ssh://git@github.com/mara-schulke/zwanzig-grad"
+        "url": "ssh://git@github.com/hemisphere-systems/zwanzig-grad-web"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@github.com/mara-schulke/zwanzig-grad"
+        "url": "ssh://git@github.com/hemisphere-systems/zwanzig-grad-web"
       }
     }
   },

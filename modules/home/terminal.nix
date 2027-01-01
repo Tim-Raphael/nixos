@@ -78,9 +78,9 @@
     };
   };
 
-  stylix.targets.tmux.enable = false;
+  stylix.targets.tmux.enable = true;
   programs.tmux = {
-    enable = false;
+    enable = true;
     shell = "${pkgs.zsh}/bin/zsh";
     terminal = "tmux-256color";
     mouse = true;

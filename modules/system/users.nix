@@ -42,6 +42,7 @@ in
     (mkIf cfg.raphael.enable {
       users.users.raphael = {
         isNormalUser = true;
+        linger = true;
         description = "raphael";
         extraGroups = [
           "wheel"
